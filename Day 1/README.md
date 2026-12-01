@@ -1,5 +1,7 @@
 # Day 1 Log:
 
-### Introduction to GitHub Desktop
+### 1. Introduction to GitHub Desktop
+####  -> Downloading, Signing in and uploading to github
 
-### Introduction to Risimide
+### 2. Introduction to Risimide Software
+####  -> What is 

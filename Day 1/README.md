@@ -8,3 +8,7 @@
 ### 2. Introduction to Risimide Software
 <img width="1097" height="639" alt="image" src="https://github.com/user-attachments/assets/5b869035-55ee-46c4-b96b-9cec8d794962" />
 
+Shapes with scara
+[Square](Scara-Square.png)
+[Triangle](Scara-Triangle.png)
+[Rectangle](Scara-Rectangle.png)

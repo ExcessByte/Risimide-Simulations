@@ -1,4 +1,8 @@
-# **Hello**
+Day 1 Log:
 
-## **Thid is s subtitle**
+
+
+Introduction to GitHub Desktop
+
+
 

@@ -20,9 +20,10 @@
  {
      WRITE_REGISTER(0x101C0000,
                     READ_REGISTER(0x101C0000) | 0x01C0);
-
+ while (1) {
          rgb_off();
          RGB_B_ON();
- 
+         delay_ms(500)
+          }
      return 0;
  }

@@ -7,6 +7,7 @@ extern int sim_printf(const char* fmt, ...);
 #define GPIO_IN   0x40000004
 #define GPIO_OUT  0x40000008
 
+#define MM_PER_STEP 1
 #define TOTAL_MM  18.5
 
 void fw_main(void)
@@ -28,13 +29,13 @@ void fw_main(void)
 
     if (!(READ_REGISTER(GPIO_IN) & 0x08))
     {
-        printf("<t:i> <m:fw> ERROR: HOME not reached\n");
+        printf("<t:e> <m:fw> HOME not reached\n");
         while (1) delay_us(10);
     }
 
-    printf("<t:i> <m:fw> Initial height above ground: %dmm\n", steps);
-    printf("<t:i> <m:fw> Remaining upward travel from initial position: %.1fmm\n", TOTAL_MM - steps);
-    printf("<t:i> <m:fw> Height after 5 steps down from initial position: %dmm\n", steps - 5);
+    printf("<t:i> <m:fw> Initial height above ground: %dmm\n", (steps*MM_PER_STEP));
+    printf("<t:i> <m:fw> Remaining upward travel from initial position: %.1fmm\n", TOTAL_MM - (steps*MM_PER_STEP));
+    printf("<t:i> <m:fw> Height after 5 steps down from initial position: %dmm\n", (steps*MM_PER_STEP) - 5);
     printf("<t:i> <m:fw> Steps to raise 10mm from the home: %d steps\n", 10);
     printf("<t:i> <m:fw> Height after five steps down from the end: %.1fmm\n", TOTAL_MM - 5);
 

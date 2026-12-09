@@ -1,8 +1,5 @@
 #include "halo.h"
 
-#define printf sim_printf
-extern int sim_printf(const char* fmt, ...);
-
 #define GPIO0_DIR  0x40000000
 #define GPIO0_IN   0x40000004
 #define GPIO0_OUT  0x40000008
@@ -25,7 +22,6 @@ void fw_main()
     WRITE_REGISTER(GPIO0_DIR, 0xE7);
     WRITE_REGISTER(GPIO1_DIR, 0x1C);
     delay_us(20);
-    printf("<t:i> <m:fw> Starting Program\n");
 
     step = 0;
     while (!(READ_REGISTER(GPIO0_IN) & X_END)) {
@@ -37,8 +33,6 @@ void fw_main()
         delay_us(2);
     }
     l = step * 0.01;
-    printf("<t:i> <m:fw> X-Axis End Reached with %d steps\n", step);
-    printf("<t:i> <m:fw> Distance is %.2fcm\n",l);
 
     step = 0;
     while (!(READ_REGISTER(GPIO1_IN) & Z_END)) {
@@ -50,10 +44,6 @@ void fw_main()
         delay_us(2);
     }
     b =  step * 0.01;
-    printf("<t:i> <m:fw> Z-Axis End Reached with %d steps\n", step);
-    printf("<t:i> <m:fw> Distance is %.2fcm\n",b);
-
-    printf("<t:i> <m:fw> Total Area: %.2fcm (%.2fmm)\n", l*b, l*b*10);
 
     while (1)
     {

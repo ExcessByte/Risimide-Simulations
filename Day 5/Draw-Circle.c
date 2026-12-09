@@ -13,7 +13,7 @@
 #define Y_END 0x02
 #define MAX_STEPS 5000
 
-unsigned ybits = 0x60;
+unsigned ybits = 0x20;
 
 void xs(int fwd)
 {
@@ -32,10 +32,10 @@ void zs(int fwd)
 void pen_down()
 {
     int n = 0;
-    ybits = 0x60;
-    while (!(READ_REGISTER(GPIO1_IN) & Y_END) && n < MAX_STEPS) {
-        WRITE_REGISTER(GPIO0_OUT, 0xE0);
-        WRITE_REGISTER(GPIO0_OUT, 0x60);
+    ybits = 0x20;
+    while (!(READ_REGISTER(GPIO1_IN) & Y_HOME) && n < MAX_STEPS) {
+        WRITE_REGISTER(GPIO0_OUT, 0xA0);
+        WRITE_REGISTER(GPIO0_OUT, 0x20);
         n++;
     }
 }
@@ -43,10 +43,10 @@ void pen_down()
 void pen_up()
 {
     int n = 0;
-    ybits = 0x20;
-    while (!(READ_REGISTER(GPIO1_IN) & Y_HOME) && n < MAX_STEPS) {
-        WRITE_REGISTER(GPIO0_OUT, 0xA0);
-        WRITE_REGISTER(GPIO0_OUT, 0x20);
+    ybits = 0x60;
+    while (!(READ_REGISTER(GPIO1_IN) & Y_END) && n < MAX_STEPS) {
+        WRITE_REGISTER(GPIO0_OUT, 0xE0);
+        WRITE_REGISTER(GPIO0_OUT, 0x60);
         n++;
     }
 }
@@ -59,17 +59,19 @@ void fw_main()
     WRITE_REGISTER(GPIO1_DIR, 0x1C);
     delay_us(20);
 
+    pen_up();
+
     step = 0;
     while (!(READ_REGISTER(GPIO0_IN) & X_END) && step < MAX_STEPS) {
-        WRITE_REGISTER(GPIO0_OUT, 0x67);
-        WRITE_REGISTER(GPIO0_OUT, 0x63);
+        WRITE_REGISTER(GPIO0_OUT, ybits | 0x07);
+        WRITE_REGISTER(GPIO0_OUT, ybits | 0x03);
         step++;
     }
     l = step;
     i = 0;
     while (i < l / 2) {
-        WRITE_REGISTER(GPIO0_OUT, 0x5);
-        WRITE_REGISTER(GPIO0_OUT, 0x1);
+        WRITE_REGISTER(GPIO0_OUT, ybits | 0x05);
+        WRITE_REGISTER(GPIO0_OUT, ybits | 0x01);
         i++;
     }
 

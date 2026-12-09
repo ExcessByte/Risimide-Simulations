@@ -12,38 +12,28 @@
 
 #define Z_HOME 0x20
 #define Z_END 0x40
-#define STEP_SIZE_X 0.01
-#define STEP_SIZE_Z 0.01
 
 void fw_main()
 {
-    int step = 0;
-    double l, b;
     WRITE_REGISTER(GPIO0_DIR, 0xE7);
     WRITE_REGISTER(GPIO1_DIR, 0x1C);
     delay_us(20);
 
-    step = 0;
     while (!(READ_REGISTER(GPIO0_IN) & X_END)) {
         WRITE_REGISTER(GPIO0_OUT, 0x67);
         WRITE_REGISTER(GPIO0_OUT, 0x63);
         WRITE_REGISTER(GPIO0_OUT, 0x67);
         WRITE_REGISTER(GPIO0_OUT, 0x63);
-        step++;
         delay_us(2);
     }
-    l = step * 0.01;
 
-    step = 0;
     while (!(READ_REGISTER(GPIO1_IN) & Z_END)) {
         WRITE_REGISTER(GPIO1_OUT, 0x1C);
         WRITE_REGISTER(GPIO1_OUT, 0xC);
         WRITE_REGISTER(GPIO1_OUT, 0x1C);
         WRITE_REGISTER(GPIO1_OUT, 0xC);
-        step++;
         delay_us(2);
     }
-    b =  step * 0.01;
 
     while (1)
     {
